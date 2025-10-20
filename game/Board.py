@@ -1,5 +1,6 @@
 import random
 from GameConstants import *
+from renderers import TerminalRenderer
 
 class Hexagon:
 
@@ -257,77 +258,13 @@ class Board:
   Parameters: NA
   Returns: NA
 
-  Prints out an ASCII representation of the current board state.
-  It does this by printing out each row inside square brackets.
-  Each tile is either '--' if it's unused, 'RX' if it's a road,
-  or 'SX' if it's a settlement.  The 'X' in the road or settlement
-  representation is the player who owns that road/settlement.
+  Renders the board using the enhanced terminal renderer, showing
+  a hex-based view of resources, tokens, and structures.
   ---------------------------
   """
   def printBoard(self):
-    s = "                " + self.board[0][3].strRepresentation() + "        " + self.board[0][5].strRepresentation()  + "        " + self.board[0][7].strRepresentation() + "                   \n" 
-    s += "           " + self.board[0][2].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[0].resource) + " " + self.board[0][4].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[1].resource) + " " + self.board[0][6].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[2].resource)  + " " + self.board[0][8].strRepresentation() + " \n"
-    
-    s += "           " + self.board[1][2].strRepresentation() + "   " + str(self.hexagons[0].number) + "   " 
-    if self.hexagons[0].number < 10: s += " "
-    s += self.board[1][4].strRepresentation() + "   " + str(self.hexagons[1].number) + "   " 
-    if self.hexagons[1].number < 10: s += " "
-    s += self.board[1][6].strRepresentation() + "   " + str(self.hexagons[2].number)  + "   " 
-    if self.hexagons[2].number < 10: s += " "
-    s += self.board[1][8].strRepresentation() + " \n"
-
-    s += "      " + self.board[1][1].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[3].resource) + " " + self.board[1][3].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[4].resource) + " " + self.board[1][5].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[5].resource)  + " " + self.board[1][7].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[6].resource) + " " + self.board[1][9].strRepresentation() + " \n"
-
-    s += "      " + self.board[2][1].strRepresentation() + "   " + str(self.hexagons[3].number) + "   " 
-    if self.hexagons[3].number < 10: s += " "
-    s += self.board[2][3].strRepresentation() + "   " + str(self.hexagons[4].number) + "   " 
-    if self.hexagons[4].number < 10: s += " "
-    s += self.board[2][5].strRepresentation() + "   " + str(self.hexagons[5].number)  + "   " 
-    if self.hexagons[5].number < 10: s += " "
-    s += self.board[2][7].strRepresentation() + "   " + str(self.hexagons[6].number)  + "   " 
-    if self.hexagons[6].number < 10: s += " "
-    s += self.board[2][9].strRepresentation() +  " \n"
-  
-    s += " " + self.board[2][0].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[7].resource) + " " + self.board[2][2].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[8].resource) + " " + self.board[2][4].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[9].resource) + " " + self.board[2][6].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[10].resource) + " " + self.board[2][8].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[11].resource)  + " " + self.board[2][10].strRepresentation() + " \n"
-
-    s += " " + self.board[3][0].strRepresentation() + "   " + str(self.hexagons[7].number) + "   " 
-    if self.hexagons[7].number < 10: s += " "
-    s += self.board[3][2].strRepresentation() + "   " + str(self.hexagons[8].number) + "   " 
-    if self.hexagons[8].number < 10: s += " "
-    s += self.board[3][4].strRepresentation() + "   " + str(self.hexagons[9].number)  + "   " 
-    if self.hexagons[9].number < 10: s += " "
-    s += self.board[3][6].strRepresentation() + "   " + str(self.hexagons[10].number)  + "   " 
-    if self.hexagons[10].number < 10: s += " "
-    s += self.board[3][8].strRepresentation() + "   " + str(self.hexagons[11].number)  + "   " 
-    if self.hexagons[11].number < 10: s += " "
-    s += self.board[3][10].strRepresentation() + " \n"
-
-    s += "      " + self.board[3][1].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[12].resource) + " " + self.board[3][3].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[13].resource) + " " + self.board[3][5].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[14].resource) + " " + self.board[3][7].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[15].resource) + " " + self.board[3][9].strRepresentation() + " \n"
-
-    s += "      " + self.board[4][1].strRepresentation() + "   " + str(self.hexagons[12].number) + "   " 
-    if self.hexagons[12].number < 10: s += " "
-    s += self.board[4][3].strRepresentation() + "   " + str(self.hexagons[13].number) + "   " 
-    if self.hexagons[13].number < 10: s += " "
-    s += self.board[4][5].strRepresentation() + "   " + str(self.hexagons[14].number)  + "   " 
-    if self.hexagons[14].number < 10: s += " "
-    s += self.board[4][7].strRepresentation() + "   " + str(self.hexagons[15].number)  + "   " 
-    if self.hexagons[15].number < 10: s += " "
-    s += self.board[4][9].strRepresentation() + " \n"
-
-    s += "           " + self.board[4][2].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[16].resource) + " " + self.board[4][4].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[17].resource) + " " + self.board[4][6].strRepresentation() + " " + value2key(ResourceTypes, self.hexagons[18].resource) + " " + self.board[4][8].strRepresentation() +  " \n"
-
-    s += "           " + self.board[5][2].strRepresentation() + "   " + str(self.hexagons[16].number) + "   " 
-    if self.hexagons[16].number < 10: s += " "
-    s += self.board[5][4].strRepresentation() + "   " + str(self.hexagons[17].number) + "   " 
-    if self.hexagons[17].number < 10: s += " "
-    s += self.board[5][6].strRepresentation() + "   " + str(self.hexagons[18].number)  + "   " 
-    if self.hexagons[18].number < 10: s += " "
-    s += self.board[5][8].strRepresentation() +  " \n"
-    
-
-    s += "                " + self.board[5][3].strRepresentation() + "        " + self.board[5][5].strRepresentation()  + "        " + self.board[5][7].strRepresentation() + " \n" 
-    return print(s)
-  
+    """Pretty-print the board using the enhanced terminal renderer."""
+    TerminalRenderer(self).print()
 
   """
   Method: applyAction
